@@ -1,10 +1,10 @@
-# SHERIFF CRM · V0.1
+# SHERIFF CRM · V0.1.1
 Proyecto independiente. Prototipo funcional con interfaz privada, D1, recepción de eventos, simulador Gemini y agenda manual. No es un despliegue probado con cuentas reales.
 
 ## 1. Publicar desde el navegador
 1. En GitHub crea un repositorio privado `sheriff-crm`. Descomprime el ZIP y sube el contenido (no el ZIP). Conserva las carpetas `src` y `public`.
 2. En Cloudflare > Storage & databases > D1 crea `sheriff-crm`. Copia su ID. En la consola de D1 ejecuta el contenido de `schema.sql`.
-3. Edita `wrangler.toml` en GitHub y sustituye REEMPLAZAR_CON_ID_D1. No pongas claves en el repositorio.
+3. `wrangler.toml` ya incluye el ID de tu base D1: `1725ede9-31da-4dfb-950f-0e9aa1f50302`. No pongas claves en el repositorio.
 4. Workers & Pages > Create > importar repositorio GitHub. Nombre `sheriff-crm`, raíz `/`, comando de build vacío, deploy `npx wrangler deploy`. Cloudflare ejecuta el comando; no necesitas instalar nada. Si el panel exige build, usa `npm run check`.
 5. En Settings > Variables and Secrets agrega ADMIN_TOKEN (secreto largo y aleatorio). Entra al dominio workers.dev y usa ese token. No compartas el token. Agrega GEMINI_API_KEY como secreto y prueba el simulador con datos ficticios. Comprueba que el modelo configurado esté disponible en tu cuenta gratuita.
 
