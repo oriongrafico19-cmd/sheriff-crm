@@ -1,0 +1,28 @@
+# SHERIFF CRM · V0.1
+Proyecto independiente. Prototipo funcional con interfaz privada, D1, recepción de eventos, simulador Gemini y agenda manual. No es un despliegue probado con cuentas reales.
+
+## 1. Publicar desde el navegador
+1. En GitHub crea un repositorio privado `sheriff-crm`. Descomprime el ZIP y sube el contenido (no el ZIP). Conserva las carpetas `src` y `public`.
+2. En Cloudflare > Storage & databases > D1 crea `sheriff-crm`. Copia su ID. En la consola de D1 ejecuta el contenido de `schema.sql`.
+3. Edita `wrangler.toml` en GitHub y sustituye REEMPLAZAR_CON_ID_D1. No pongas claves en el repositorio.
+4. Workers & Pages > Create > importar repositorio GitHub. Nombre `sheriff-crm`, raíz `/`, comando de build vacío, deploy `npx wrangler deploy`. Cloudflare ejecuta el comando; no necesitas instalar nada. Si el panel exige build, usa `npm run check`.
+5. En Settings > Variables and Secrets agrega ADMIN_TOKEN (secreto largo y aleatorio). Entra al dominio workers.dev y usa ese token. No compartas el token. Agrega GEMINI_API_KEY como secreto y prueba el simulador con datos ficticios. Comprueba que el modelo configurado esté disponible en tu cuenta gratuita.
+
+## 2. Meta Lead Ads (antes de activar envíos)
+Configura la app y permisos de Lead Ads, acceso a la página y leads, suscripción `leadgen`, revisión de permisos si corresponde. Webhook: `https://TU-WORKER/webhooks/meta`. Usa secretos META_VERIFY_TOKEN, META_APP_SECRET, META_PAGE_TOKEN; variable META_GRAPH_VERSION con la versión vigente autorizada (incluye v). El webhook verifica firma y guarda el evento; el cron procesa cada minuto.
+- META_FORM_MAP: JSON con IDs reales, ejemplo {"123":"Kunkú","456":"Kiran"}.
+- META_FIELD_MAP: JSON con nombres EXACTOS devueltos por Meta, ejemplo {"zone":"zona","payment":"esquema","timing":"plazo","consent":"acepta_whatsapp","consent_value":"sí"}.
+- El código presupone campos estándar full_name y phone_number; valida con un lead de prueba. Los teléfonos deben incluir el país. Si no existe evidencia explícita del consentimiento, el envío se bloquea. Incluye aviso de privacidad y autorización de WhatsApp en el formulario.
+- Los eventos en estado review requieren inspección; no hay reintento automático para prevenir duplicación de envíos. No activar producción sin verificar formatos reales.
+
+## 3. Kapso
+Conecta el número comercial a Kapso. Configura KAPSO_API_KEY y KAPSO_WEBHOOK_SECRET como secretos; KAPSO_PHONE_ID y KAPSO_API_VERSION como variables. El adaptador de envío usa la ruta proxy compatible con Meta. Confirma la versión y formato en la documentación vigente de Kapso. Webhook `https://TU-WORKER/webhooks/kapso`: esta versión acepta el sobre Meta `entry[].changes[].value.messages[]` con firma HMAC SHA256 hexadecimal. KAPSO_SIGNATURE_HEADER permite cambiar el nombre del encabezado (por defecto x-hub-signature-256). Si Kapso entrega un sobre nativo diferente o firma con timestamp, adapta el receptor antes de usarlo: no se ha verificado con tu cuenta. Solo admite mensajes entrantes de texto de leads existentes.
+Crea dos plantillas aprobadas por Meta sin variables para esta versión: TEMPLATE_KUNKU y TEMPLATE_KIRAN, TEMPLATE_LANGUAGE (ej. es_MX, debe coincidir con aprobación). Ejemplo: «¡Hola! Te saluda el Sheriff de las Ventas. Recibimos tu solicitud de información sobre Kunkú. ¿Te gustaría que revisemos opciones de inversión?» Añade mecanismo de baja y consentimiento según normativa.
+LIVE_SEND y ALLOW_PAID_TEMPLATES permanecen false. Para activar, después de comprobar la integración y tarifas, edita wrangler.toml y despliega. LIVE_SEND habilita respuestas; ALLOW_PAID_TEMPLATES habilita primer contacto facturable. No existe un límite monetario duro en esta versión: configura límites del proveedor y no actives plantillas si requieres costo cero. No se reenvían automáticamente leads antiguos.
+
+## 4. Operación
+Carga información comercial real en Desarrollos (se inicia vacía). Entrenamiento IA permite ajustar reglas. Simulador no usa WhatsApp, sí consume cuota Gemini. Consulta términos de tratamiento de datos del nivel gratuito de Gemini: no envíes datos personales o confidenciales sin base legítima y configuración adecuada. El código omite nombre y teléfono del formulario al generar respuestas, pero mensajes libres pueden contener información personal; por eso el envío y la IA con leads reales deben mantenerse desactivados hasta revisar privacidad.
+Las citas se solicitan por IA y se confirman manualmente en Agenda con un enlace Meet real. La base impide dos citas con exactamente la misma hora de inicio; no sincroniza Google Calendar ni controla solapamientos por duración. Comparte el enlace manualmente. Pausar IA permite atención humana desde Kapso, no desde esta interfaz. No hay envíos manuales, recordatorios automáticos, multimedia, importación de brochures, exportación ni agenda automática en esta primera entrega.
+
+## Pruebas
+`npm run check` verifica sintaxis del Worker. Se verificó también sintaxis de app.js y creación del esquema SQLite. No se realizaron envíos ni pruebas contra cuentas reales. Mantén repositorio privado, configura secretos fuertes y revisa permisos antes de poner en producción.
