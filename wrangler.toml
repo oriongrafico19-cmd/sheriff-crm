@@ -8,7 +8,7 @@ run_worker_first = true
 [[d1_databases]]
 binding = "DB"
 database_name = "sheriff-crm"
-database_id = "REEMPLAZAR_CON_ID_D1"
+database_id = "1725ede9-31da-4dfb-950f-0e9aa1f50302"
 [triggers]
 crons = ["* * * * *"]
 [vars]
