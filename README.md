@@ -26,3 +26,6 @@ Las citas se solicitan por IA y se confirman manualmente en Agenda con un enlace
 
 ## Pruebas
 `npm run check` verifica sintaxis del Worker. Se verificó también sintaxis de app.js y creación del esquema SQLite. No se realizaron envíos ni pruebas contra cuentas reales. Mantén repositorio privado, configura secretos fuertes y revisa permisos antes de poner en producción.
+
+## V0.1.2 — selección automática de Gemini
+Se consulta models.list con paginación y se filtra por generateContent y una lista de modelos con nivel gratuito verificado al publicar. Se prueban alternativas ante 404, 403, 429 y errores temporales. El simulador muestra el modelo que respondió. GEMINI_MODEL ya no fija el modelo. Mantén el proyecto de AI Studio sin facturación; el catálogo no indica precios ni garantiza cuota. Si todos fallan, se muestra el diagnóstico. No se requiere migrar D1.

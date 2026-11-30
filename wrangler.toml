@@ -14,4 +14,4 @@ crons = ["* * * * *"]
 [vars]
 LIVE_SEND = "false"
 ALLOW_PAID_TEMPLATES = "false"
-GEMINI_MODEL = "gemini-2.5-flash"
+GEMINI_MODEL = "auto"
