@@ -29,3 +29,6 @@ Las citas se solicitan por IA y se confirman manualmente en Agenda con un enlace
 
 ## V0.1.2 — selección automática de Gemini
 Se consulta models.list con paginación y se filtra por generateContent y una lista de modelos con nivel gratuito verificado al publicar. Se prueban alternativas ante 404, 403, 429 y errores temporales. El simulador muestra el modelo que respondió. GEMINI_MODEL ya no fija el modelo. Mantén el proyecto de AI Studio sin facturación; el catálogo no indica precios ni garantiza cuota. Si todos fallan, se muestra el diagnóstico. No se requiere migrar D1.
+
+## V0.1.3
+Gemini usa responseSchema explícito, normaliza resúmenes estructurados y booleanos textuales, y prueba otro modelo autorizado si la salida no es válida. No requiere cambios en D1 ni secretos.
