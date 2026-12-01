@@ -33,12 +33,6 @@ Se consulta models.list con paginación y se filtra por generateContent y una li
 ## V0.1.3
 Gemini usa responseSchema explícito, normaliza resúmenes estructurados y booleanos textuales, y prueba otro modelo autorizado si la salida no es válida. No requiere cambios en D1 ni secretos.
 
-## 5. Importación automática de Google Sheets (V0.1.4)
-La pestaña publicada se consulta desde el Cron del Worker cada minuto. No requiere Apps Script ni Make.
+## 5. Importación privada de Google Sheets
 
-1. En la base D1 `sheriff-crm` ya existente, ejecuta **una sola vez** `migration_google_sheets.sql`. Añade `email`, `source_date`, `follow_up`, `sheet_status` y las tablas `sheet_imports` e `integration_sync`. No vuelvas a ejecutar la migración porque los `ALTER TABLE` agregarían columnas duplicadas.
-2. `wrangler.toml` incluye `SHEETS_CSV_URL` con la URL CSV publicada de la pestaña Hoja 1. La URL es pública; cualquier persona que la obtenga puede consultar los datos publicados. No cargues información personal real mientras no aceptes esa exposición.
-3. Sube los archivos actualizados al repositorio y despliega el Worker. El Cron existente `* * * * *` ejecutará la lectura una vez por minuto.
-4. En SHERIFF CRM > Integraciones > Google Sheets podrás ver la última ejecución, conteos y errores, además de usar **Sincronizar ahora**.
-
-El importador reconoce `LEAD`, `CORREO`, `NÚMERO`, `PROYECTO`, `ESTATUS`, `FECHA`, `SEGUIMIENTO`, `STATUS` y `CRM_ID`. Omite filas vacías o incompletas (incluidas filas que solo tengan CRM_ID), normaliza KIRAN/KUNKÚ y usa CRM_ID como ID estable para evitar duplicados. No envía mensajes ni concede consentimiento de WhatsApp: los leads importados quedan con `consent=0`. Las actualizaciones de la hoja refrescan nombre, correo, teléfono y datos de origen, pero conservan el estado operativo, el resumen y el consentimiento que se administren en el CRM.
+La hoja ya no se consulta mediante CSV público. Se usa Apps Script con token secreto hacia `/internal/sheets-sync`. Configura `SPREADSHEET_ID`, `SHEET_NAME=Hoja1`, `WORKER_URL` y `SYNC_TOKEN` en Propiedades del script. Ejecuta `setupSheriffSync()` una vez para crear el disparador cada minuto. El script agrega CRM_ID si no existe. Los prospectos se importan con `consent=0`; no se envían mensajes. El secreto `SHEETS_SYNC_TOKEN` debe existir en Cloudflare y coincidir con `SYNC_TOKEN` de Apps Script. No publiques la hoja ni el token.
