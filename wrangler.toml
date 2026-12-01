@@ -15,4 +15,3 @@ crons = ["* * * * *"]
 LIVE_SEND = "false"
 ALLOW_PAID_TEMPLATES = "false"
 GEMINI_MODEL = "auto"
-SHEETS_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTb67WERWHf8Q-MEOiiT2n4EXTrwh9IqWuOmrc-Gd1P7cuBndWOiJtehJhJJLp1PHxf61oNPnLd3Yy0/pub?gid=0&single=true&output=csv"
