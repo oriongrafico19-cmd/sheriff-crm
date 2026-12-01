@@ -46,8 +46,8 @@ async function receivePrivateSheetRows(e,body){
  return {ok:true,imported,updated,skipped};
 }
 
-function b64url(bytes){let bin='';for(const b of bytes)bin+=String.fromCharCode(b);return btoa(bin).replace(/\\+/g,'-').replace(/\\//g,'_').replace(/=+$/,'')}
-function pemBytes(pem){const clean=String(pem||'').replace(/-----BEGIN PRIVATE KEY-----|-----END PRIVATE KEY-----|\\s/g,'');const bin=atob(clean);return Uint8Array.from(bin,c=>c.charCodeAt(0))}
+function b64url(bytes){let bin='';for(const b of bytes)bin+=String.fromCharCode(b);return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function pemBytes(pem){const clean=String(pem||'').replace(/-----BEGIN PRIVATE KEY-----|-----END PRIVATE KEY-----|\s/g,'');const bin=atob(clean);return Uint8Array.from(bin,c=>c.charCodeAt(0))}
 async function googleAccessToken(e){
  const raw=e.GOOGLE_SERVICE_ACCOUNT_JSON;
  if(!raw||!e.GOOGLE_SHEET_ID)throw Error('Google Sheets pendiente: configura GOOGLE_SERVICE_ACCOUNT_JSON y GOOGLE_SHEET_ID en Cloudflare.');
@@ -74,7 +74,7 @@ async function syncGoogleSheets(e){
  let imported=0,updated=0,skipped=0;
  for(const row of values.slice(1,1001)){
   const get=k=>idx[k]===undefined?'':String(row[idx[k]]||'').trim();
-  const name=get('LEAD'),phone=get('NUMERO').replace(/\\D/g,''),project=projectName(get('PROYECTO'));
+  const name=get('LEAD'),phone=get('NUMERO').replace(/\D/g,''),project=projectName(get('PROYECTO'));
   if(!name||phone.length<10||phone.length>15||!project){skipped++;continue}
   const id='gs_'+(await digest(phone+'|'+project)).slice(0,32),old=await q(e,'SELECT id FROM leads WHERE phone=? AND project=? ORDER BY created DESC LIMIT 1',phone,project).first();
   const target=old?.id||id,sourceDate=get('FECHA'),follow=get('SEGUIMIENTO'),sheet=get('ESTATUS');
