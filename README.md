@@ -33,6 +33,6 @@ Se consulta models.list con paginación y se filtra por generateContent y una li
 ## V0.1.3
 Gemini usa responseSchema explícito, normaliza resúmenes estructurados y booleanos textuales, y prueba otro modelo autorizado si la salida no es válida. No requiere cambios en D1 ni secretos.
 
-## 5. Importación privada de Google Sheets
+## 5. Google Sheets
 
-La hoja ya no se consulta mediante CSV público. Se usa Apps Script con token secreto hacia `/internal/sheets-sync`. Configura `SPREADSHEET_ID`, `SHEET_NAME=Hoja1`, `WORKER_URL` y `SYNC_TOKEN` en Propiedades del script. Ejecuta `setupSheriffSync()` una vez para crear el disparador cada minuto. El script agrega CRM_ID si no existe. Los prospectos se importan con `consent=0`; no se envían mensajes. El secreto `SHEETS_SYNC_TOKEN` debe existir en Cloudflare y coincidir con `SYNC_TOKEN` de Apps Script. No publiques la hoja ni el token.
+La sincronización de Google Sheets todavía no está habilitada. No se usa CSV público, Apps Script ni Make. La integración pendiente será directa desde Cloudflare Worker mediante Google Sheets API con credenciales privadas almacenadas como secretos de Cloudflare. Hasta completar esa autenticación, no se importan prospectos automáticamente. Mantén la hoja privada y no agregues tokens ni credenciales al repositorio.
