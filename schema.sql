@@ -5,3 +5,11 @@ INSERT OR IGNORE INTO projects(name) VALUES ('Kunkú'),('Kiran');
 CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY,value TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS appointments(id TEXT PRIMARY KEY,lead_id TEXT NOT NULL,start TEXT UNIQUE NOT NULL,meet TEXT NOT NULL,notes TEXT DEFAULT '');
 CREATE TABLE IF NOT EXISTS events(id TEXT PRIMARY KEY,payload TEXT NOT NULL,state TEXT DEFAULT 'pending',created TEXT DEFAULT CURRENT_TIMESTAMP);
+
+-- Google Sheets: columnas importadas y control de sincronización.
+ALTER TABLE leads ADD COLUMN email TEXT DEFAULT '';
+ALTER TABLE leads ADD COLUMN source_date TEXT DEFAULT '';
+ALTER TABLE leads ADD COLUMN follow_up TEXT DEFAULT '';
+ALTER TABLE leads ADD COLUMN sheet_status TEXT DEFAULT '';
+CREATE TABLE IF NOT EXISTS sheet_imports(crm_id TEXT PRIMARY KEY,fingerprint TEXT NOT NULL,synced_at TEXT DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS integration_sync(name TEXT PRIMARY KEY,last_run TEXT,last_success TEXT,last_error TEXT DEFAULT '',imported_count INTEGER DEFAULT 0,updated_count INTEGER DEFAULT 0,skipped_count INTEGER DEFAULT 0);
