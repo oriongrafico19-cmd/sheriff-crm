@@ -22,4 +22,30 @@
  #view .panel h2{line-height:1.25}#view a{overflow-wrap:anywhere}
 }
 @media(min-width:681px) and (max-width:900px){main{padding:22px 16px}#nav{gap:6px}#nav button{padding:9px 11px;font-size:12px}.scroll{overflow-x:auto}}
+
+/* Mobile button and action layout corrections */
+@media(max-width:680px){
+ button{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:auto;max-width:100%;min-width:0;flex:0 0 auto;
+  white-space:normal;text-align:center;line-height:1.25;
+  overflow-wrap:anywhere;vertical-align:middle;
+ }
+ a{display:inline-flex;max-width:100%;text-decoration:none}
+ a>button{width:100%;min-width:0}
+ .panel>button,.tile>button{margin:5px 5px 5px 0}
+ .panel>button.primary{max-width:100%}
+ .panel label button{margin-top:6px}
+ .scroll td:nth-child(5){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch}
+ .scroll td:nth-child(5)>a,.scroll td:nth-child(5)>button{width:100%;min-width:0;margin:0}
+ .scroll td:nth-child(5)>a>button,.scroll td:nth-child(5)>button{min-height:40px;padding:9px 8px;font-size:12px}
+ .scroll td:nth-child(4) select{width:100%;min-width:0}
+ #login button{width:100%;margin-top:6px}
+ #installBar button{width:auto;flex:0 0 auto}
+ #view .panel>button+button{margin-left:0}
+ #view .panel button[data-project],#view #saveRules,#view #book,#view #add,#view #simulate{width:100%;margin:8px 0 0}
+ #view #reset{width:auto}
+ .panel .grid{min-width:0}
+ .panel .grid>.tile{min-width:0;overflow-wrap:anywhere}
+}
 </style></head><body><header><div><strong>✦ SHERIFF</strong><br><small>SALES INTELLIGENCE / CRM</small></div><button id="logout" hidden>Cerrar sesión</button></header><main><div id="installBar" class="install-bar" role="region" aria-label="Instalar Sheriff"><p><strong>Instala Sheriff</strong><br><small>Ten tu CRM a la mano como una app.</small></p><button class="primary" id="installApp" type="button">Instalar</button></div><section id="login" class="panel"><h1>Acceso privado</h1><p>Ingresa el token de administración configurado en Cloudflare.</p><input id="token" type="password" autocomplete="current-password" placeholder="Token privado"><button class="primary" id="enter">Entrar</button></section><div id="app" hidden><h1>Centro de operaciones</h1><p id="mode"></p><nav id="nav"></nav><div id="view"></div></div><p id="notice" role="status"></p></main><script type="module" src="/app.js"></script></body></html>
