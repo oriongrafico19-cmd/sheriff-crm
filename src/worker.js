@@ -64,13 +64,13 @@ async function googleAccessToken(e){
 }
 async function syncGoogleSheets(e){
  const last=await q(e,"SELECT last_run FROM integration_sync WHERE name='google_sheets'").first();
- const access=await googleAccessToken(e),range=encodeURIComponent("'Hoja1'!A:Z");
+ const access=await googleAccessToken(e),range=encodeURIComponent("'Hoja 1'!A:Z");
  const url='https://sheets.googleapis.com/v4/spreadsheets/'+encodeURIComponent(e.GOOGLE_SHEET_ID)+'/values/'+range;
  const response=await fetch(url,{headers:{Authorization:'Bearer '+access}});
- const data=await response.json();if(!response.ok)throw Error('Google Sheets API respondió HTTP '+response.status+'. Comprueba que la hoja esté compartida con la cuenta de servicio y que la API esté habilitada.');
- const values=data.values||[];if(values.length<2)throw Error('La pestaña Hoja1 no contiene filas de prospectos.');
+ const data=await response.json();if(!response.ok)throw Error('Google Sheets API respondió HTTP '+response.status+': '+String(data.error?.message||'Error sin detalle')+'.');
+ const values=data.values||[];if(values.length<2)throw Error('La pestaña Hoja 1 no contiene filas de prospectos.');
  const headers=values[0].map(normHeader),idx={};headers.forEach((h,i)=>idx[h]=i);
- const required=['LEAD','NUMERO','PROYECTO'];for(const h of required)if(idx[h]===undefined)throw Error('Falta la columna '+h+' en Hoja1.');
+ const required=['LEAD','NUMERO','PROYECTO'];for(const h of required)if(idx[h]===undefined)throw Error('Falta la columna '+h+' en Hoja 1.');
  let imported=0,updated=0,skipped=0;
  for(const row of values.slice(1,1001)){
   const get=k=>idx[k]===undefined?'':String(row[idx[k]]||'').trim();
