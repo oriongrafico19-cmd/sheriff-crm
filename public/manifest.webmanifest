@@ -1,0 +1,19 @@
+{
+  "name": "Sheriff CRM",
+  "short_name": "Sheriff",
+  "description": "Centro de operaciones comerciales · Sheriff de las Ventas",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#111211",
+  "theme_color": "#111211",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
