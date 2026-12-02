@@ -36,3 +36,9 @@ Gemini usa responseSchema explícito, normaliza resúmenes estructurados y boole
 ## 5. Google Sheets
 
 La integración directa con Google Sheets API ya está implementada en el Worker. No se usa CSV público, Apps Script ni Make. Para activarla, agrega `GOOGLE_SERVICE_ACCOUNT_JSON` como secreto en Cloudflare (contenido completo del JSON de la cuenta de servicio) y `GOOGLE_SHEET_ID` como variable de texto. Comparte la hoja con el correo `client_email` de esa cuenta con permiso de lector. El Worker lee `Hoja1`, importa únicamente KIRAN y KUNKÚ, conserva consentimiento en falso y sincroniza por cron cada minuto; también admite ejecución manual desde `/api/sheets-sync` con autorización de administrador. No publiques la clave ni la agregues al repositorio. Si la clave fue expuesta, revócala y genera otra antes de activarlo.
+
+
+## Respuestas completas de formularios Meta / Sheets
+La versión actual conserva las respuestas originales en `leads.form_answers`, junto con `source` y `form_id`. El webhook Meta descarga `field_data` completo y el sincronizador de Google Sheets conserva todas las columnas no técnicas de la hoja como respuestas del formulario. Gemini recibe ese objeto como contexto y tiene instrucciones para no repetir preguntas ya respondidas ni obedecer instrucciones contenidas en las respuestas.
+
+Antes de desplegar esta versión, ejecuta una sola vez `migration_lead_form_context.sql` en D1. La sincronización sigue siendo cada minuto, filtra KIRAN/KUNKÚ, mantiene CRM_ID cuando está disponible y no habilita envíos reales. Para la hoja se puede fijar `GOOGLE_SHEET_RANGE` si el nombre de la pestaña no es `Hoja 1` (valor por defecto: `'Hoja 1'!A:ZZ`).
